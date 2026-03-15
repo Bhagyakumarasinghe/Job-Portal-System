@@ -1,0 +1,290 @@
+:root {
+  --bg: #f8f4e8;
+  --surface: #fffdf7;
+  --text: #1b1f24;
+  --muted: #5e6875;
+  --primary: #0a9396;
+  --primary-dark: #005f73;
+  --danger: #bb3e03;
+  --ring: rgba(10, 147, 150, 0.25);
+  --shadow: 0 16px 36px rgba(0, 32, 38, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "IBM Plex Sans", sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(238, 155, 0, 0.2), transparent 20%),
+    radial-gradient(circle at 85% 15%, rgba(10, 147, 150, 0.25), transparent 25%),
+    linear-gradient(130deg, #f8f4e8 0%, #f0f7f8 55%, #f6eee5 100%);
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Space Grotesk", sans-serif;
+  margin-top: 0;
+}
+
+a {
+  color: var(--primary-dark);
+  text-decoration: none;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+.section {
+  padding: 2rem 0 3rem;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  background: rgba(248, 244, 232, 0.85);
+  border-bottom: 1px solid rgba(0, 95, 115, 0.12);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.brand {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+.nav-links,
+.auth-actions,
+.inline-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.nav-links a {
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+}
+
+.nav-links .active {
+  background: rgba(10, 147, 150, 0.15);
+}
+
+.user-badge {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 8px 16px rgba(0, 95, 115, 0.2);
+}
+
+.btn-outline {
+  border: 1px solid rgba(0, 95, 115, 0.4);
+  background: transparent;
+  color: var(--primary-dark);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.page-head {
+  margin-bottom: 1rem;
+}
+
+.search-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.68rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 95, 115, 0.2);
+  background: #fff;
+  font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.jobs-grid {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.two-col {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid rgba(0, 95, 115, 0.1);
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  animation: rise-in 0.45s ease both;
+}
+
+.job-card {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.job-detail {
+  max-width: 780px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.salary {
+  font-weight: 700;
+}
+
+.form {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.form-card {
+  margin-bottom: 1rem;
+}
+
+.auth-page {
+  max-width: 560px;
+}
+
+.alert {
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  background: rgba(10, 147, 150, 0.1);
+}
+
+.alert.error {
+  background: rgba(187, 62, 3, 0.1);
+  color: #8e2f01;
+}
+
+.pagination {
+  margin-top: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.6rem;
+  border-bottom: 1px solid rgba(0, 95, 115, 0.14);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.stat p {
+  font-size: 2rem;
+  margin: 0;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 920px) {
+  .nav-inner {
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .search-row {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .inline-actions {
+    flex-wrap: wrap;
+  }
+}
